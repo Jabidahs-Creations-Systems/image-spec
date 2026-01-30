@@ -22,7 +22,7 @@ RUN curl "https://example.com/tool_amd64.tar.gz" -o tool.tar.gz && \
     mv tool /usr/local/bin/
 ```
 
-When building this Dockerfile for multiple platforms, it will always download the `amd64` version, causing failures on ARM64 systems with errors like:
+When building this Dockerfile for multiple platforms, it will always download the `amd64` version, causing failures on arm64 systems with errors like:
 
 ```text
 dpkg: error processing archive: package architecture (amd64) does not match system (arm64)
@@ -54,7 +54,7 @@ ARG TARGETOS
 RUN case "${TARGETARCH}" in \
       amd64) ARCH_SUFFIX="amd64" ;; \
       arm64) ARCH_SUFFIX="arm64" ;; \
-      armhf) ARCH_SUFFIX="armhf" ;; \
+      arm) ARCH_SUFFIX="armv7" ;; \
       *) echo "Unsupported architecture: ${TARGETARCH}" && exit 1 ;; \
     esac && \
     curl "https://example.com/tool_${ARCH_SUFFIX}.tar.gz" -o tool.tar.gz && \
@@ -74,7 +74,7 @@ RUN echo "**** aws ssm ****" && \
     sudo dpkg -i "/tmp/session-manager-plugin.deb"
 ```
 
-This always downloads the `ubuntu_64bit` (amd64) package, failing when building for ARM64.
+This always downloads the `ubuntu_64bit` (amd64) package, failing when building for arm64.
 
 **Fixed Code:**
 
