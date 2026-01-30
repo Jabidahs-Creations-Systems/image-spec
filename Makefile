@@ -35,6 +35,7 @@ DOC_FILES := \
 	annotations.md \
 	conversion.md \
 	considerations.md \
+	multi-arch-guidance.md \
 	implementations.md
 
 FIGURE_FILES := \
