@@ -23,6 +23,7 @@ The goal of this specification is to enable the creation of interoperable tools 
 - [Considerations](considerations.md)
   - [Extensibility](considerations.md#extensibility)
   - [Canonicalization](considerations.md#canonicalization)
+- [Multi-Architecture Guidance](multi-arch-guidance.md)
 
 ## Notational Conventions
 
@@ -59,6 +60,7 @@ The high-level components of the spec include:
 - [Image Configuration](config.md) - a document determining layer ordering and configuration of the image suitable for translation into a [runtime bundle][runtime-spec]
 - [Conversion](conversion.md) - a document describing how this translation should occur
 - [Artifacts Guidance](artifacts-guidance.md) - a document describing how to use the spec for packaging content other than OCI images
+- [Multi-Architecture Guidance](multi-arch-guidance.md) - a document describing best practices for building images that support multiple platforms
 - [Descriptor](descriptor.md) - a reference that describes the type, metadata and content address of referenced content
 
 Future versions of this specification may include the following OPTIONAL features:
